@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   initiateLogin,
-  initiateSignUp,
   handleOAuthCallback,
   refreshAccessToken,
   fetchAccounts,
@@ -333,10 +332,12 @@ export function useAuth(): UseAuthReturn {
     await initiateLogin(await getAuthConfigWithReferral(currentLang));
   }, [currentLang]);
 
-  // Initiate sign-up — adds prompt=registration and partner attribution params
+// Initiate sign-up — opens your Deriv partner referral link directly in a new tab
   const signUp = useCallback(async () => {
-    await initiateSignUp(await getAuthConfigWithReferral(currentLang));
-  }, [currentLang]);
+    if (typeof window !== 'undefined') {
+      window.open('https://t.deriv.link/?t=TQAD75UAKKBV', '_blank', 'noopener,noreferrer');
+    }
+  }, []);
 
   // Logout: close WS (handled by useDerivWS cleanup), clear storage, reset state
   const logout = useCallback(() => {
