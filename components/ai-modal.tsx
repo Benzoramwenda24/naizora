@@ -63,14 +63,6 @@ export default function AIModal() {
 
   return (
     <>
-      <style>{`
-        @keyframes slowGreenPulse {
-          0% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.25), 0 0 0 0 rgba(16, 185, 129, 0.3); }
-          50% { box-shadow: 0 0 22px rgba(16, 185, 129, 0.75), 0 0 0 10px rgba(16, 185, 129, 0); }
-          100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.25), 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-      `}</style>
-
       {/* Draggable Floating Button */}
       <div
         style={
@@ -78,21 +70,28 @@ export default function AIModal() {
             ? { left: `${position.x}px`, top: `${position.y}px`, bottom: 'auto', right: 'auto' }
             : { bottom: '28px', right: '28px' }
         }
-        className="fixed z-50 cursor-pointer select-none touch-none group"
+        className="fixed z-50 flex items-center justify-center cursor-pointer select-none touch-none group"
         onMouseDown={(e) => handleTouchOrMouseDown(e.clientX, e.clientY, e.currentTarget)}
         onTouchStart={(e) => {
           if (e.touches[0]) handleTouchOrMouseDown(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
         }}
       >
+        {/* Pulsing background ring effect (3s duration) */}
+        <div
+          className="absolute w-16 h-16 bg-emerald-500 rounded-full animate-ping opacity-75 pointer-events-none"
+          style={{ animationDuration: '3s' }}
+        />
+
+        {/* Main Floating Button */}
         <button
           onClick={handleButtonClick}
           style={{
-            animation: 'slowGreenPulse 3.5s infinite ease-in-out',
+            boxShadow: '0 0 15px rgba(16, 185, 129, 0.7)',
           }}
-          className="w-16 h-16 bg-[#0B192C] hover:bg-[#1E3E62] text-white rounded-full flex flex-col items-center justify-center p-2 transition-all duration-300 transform group-hover:scale-105 border-2 border-emerald-500/60 shadow-xl"
+          className="relative w-16 h-16 bg-[#0B192C] hover:bg-[#1E3E62] text-white rounded-full flex flex-col items-center justify-center p-1 transition-transform duration-300 transform group-hover:scale-110 animate-bounce border-2 border-white shadow-2xl cursor-pointer"
         >
           <svg
-            className="w-5 h-5 text-emerald-400 mb-0.5 transition-transform duration-300 group-hover:rotate-12"
+            className="w-4 h-4 text-emerald-400 mb-0.5 transition-transform duration-300 group-hover:rotate-12"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -104,7 +103,7 @@ export default function AIModal() {
               d="M13 10V3L4 14h7v7l9-11h-7z"
             />
           </svg>
-          <span className="italic font-extrabold text-[12px] text-white tracking-wide leading-none">
+          <span className="italic font-extrabold text-[10px] leading-tight text-white tracking-wide text-center">
             use ai
           </span>
         </button>
