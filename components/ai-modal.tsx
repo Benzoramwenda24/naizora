@@ -118,7 +118,7 @@ export default function AIModal() {
             />
           </svg>
           <span className="italic font-extrabold text-[10px] leading-tight text-white tracking-wide text-center">
-            use ai
+            Fast Cash
           </span>
         </button>
       </div>
