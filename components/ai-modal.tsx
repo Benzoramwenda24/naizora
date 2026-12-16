@@ -63,6 +63,19 @@ export default function AIModal() {
 
   return (
     <>
+      <style>{`
+        @keyframes moderateBounce {
+          0%, 100% {
+            transform: translateY(-6%);
+            animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+          }
+          50% {
+            transform: translateY(0);
+            animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+          }
+        }
+      `}</style>
+
       {/* Draggable Floating Button */}
       <div
         style={
@@ -76,10 +89,10 @@ export default function AIModal() {
           if (e.touches[0]) handleTouchOrMouseDown(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
         }}
       >
-        {/* Pulsing background ring effect (3s duration) */}
+        {/* Moderate pulsing background ring effect (5s duration) */}
         <div
-          className="absolute w-16 h-16 bg-emerald-500 rounded-full animate-ping opacity-75 pointer-events-none"
-          style={{ animationDuration: '3s' }}
+          className="absolute w-16 h-16 bg-emerald-500 rounded-full animate-ping opacity-65 pointer-events-none"
+          style={{ animationDuration: '5s' }}
         />
 
         {/* Main Floating Button */}
@@ -87,8 +100,9 @@ export default function AIModal() {
           onClick={handleButtonClick}
           style={{
             boxShadow: '0 0 15px rgba(16, 185, 129, 0.7)',
+            animation: 'moderateBounce 3.6s infinite',
           }}
-          className="relative w-16 h-16 bg-[#0B192C] hover:bg-[#1E3E62] text-white rounded-full flex flex-col items-center justify-center p-1 transition-transform duration-300 transform group-hover:scale-110 animate-bounce border-2 border-white shadow-2xl cursor-pointer"
+          className="relative w-16 h-16 bg-[#0B192C] hover:bg-[#1E3E62] text-white rounded-full flex flex-col items-center justify-center p-1 transition-transform duration-300 transform group-hover:scale-110 border-2 border-white shadow-2xl cursor-pointer"
         >
           <svg
             className="w-4 h-4 text-emerald-400 mb-0.5 transition-transform duration-300 group-hover:rotate-12"
